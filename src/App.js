@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import "./App.css";
 
 function App() {
 
@@ -13,7 +14,7 @@ const products = [
 const [search, setSearch] = useState("");
 const [category, setCategory] = useState("All");
 
-const filteredProducts = products.filter((product) => {
+const filteredProducts = products.filter((product)=>{
 
 const matchSearch =
 product.name.toLowerCase().includes(search.toLowerCase());
@@ -26,52 +27,67 @@ return matchSearch && matchCategory;
 });
 
 return (
-<div style={{padding:"40px"}}>
 
-<h1>Product Search</h1>
+<div className="container">
+
+<h1 className="title">Product Search</h1>
+
+<div className="controls">
 
 <input
+className="searchBox"
 type="text"
 placeholder="Search product..."
 value={search}
 onChange={(e)=>setSearch(e.target.value)}
 />
 
-<br/><br/>
-
 <select
+className="dropdown"
 value={category}
 onChange={(e)=>setCategory(e.target.value)}
 >
 
-<option>All</option>
-<option>Electronics</option>
-<option>Clothing</option>
-<option>Home</option>
+<option value="All">All</option>
+<option value="Electronics">Electronics</option>
+<option value="Clothing">Clothing</option>
+<option value="Home">Home</option>
 
 </select>
 
-<h2>Products</h2>
+</div>
+
+<div className="products">
 
 {filteredProducts.length === 0 ? (
 
-<p>No products found</p>
+<p className="noProduct">No products found</p>
 
 ) : (
 
 filteredProducts.map((product)=>(
-<div key={product.id}>
 
-<p>
-{product.name} - {product.category} - ₹{product.price}
-</p>
+<div className="card" key={product.id}>
+
+<div>
+<h3>{product.name}</h3>
+<p>{product.category}</p>
+</div>
+
+<div className="price">
+₹{product.price}
+</div>
 
 </div>
+
 ))
 
 )}
 
 </div>
+
+</div>
+
 );
 }
 
